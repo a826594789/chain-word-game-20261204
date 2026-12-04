@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAIN — a word ladder you buy letter by letter</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>⛓ CHAIN</h1>
+    <div class="tagline">A word ladder you buy, one letter at a time.</div>
+    <div class="counts"><b>120</b> ladders · <b>3,718</b> words · <b>3</b> ladders a run · one letter at a time</div>
+  </header>
+
+  <div class="hud">
+    <div class="cell"><div class="label">Ladder</div><div class="value" id="hud-ladder">1 / 3</div><div class="sub" id="hud-ladder-sub">4 letters</div></div>
+    <div class="cell"><div class="label">Coins</div><div class="value" id="hud-coins">$30</div><div class="sub" id="hud-coins-sub">of $30</div></div>
+    <div class="cell"><div class="label">Steps</div><div class="value" id="hud-steps">0 / 4</div><div class="sub" id="hud-steps-sub">par</div></div>
+    <div class="cell"><div class="label">Score</div><div class="value" id="hud-score">0</div><div class="sub" id="hud-score-sub">total so far</div></div>
+    <div class="cell"><div class="label">Finish now</div><div class="value" id="hud-proj">—</div><div class="sub" id="hud-proj-sub">if you finish cheapest</div></div>
+  </div>
+
+  <div class="banner warn" id="warn"></div>
+
+  <div class="chain" id="chain"></div>
+
+  <div class="draft">
+    <div class="slots" id="slots"></div>
+    <div class="draft-hint" id="draft-hint"></div>
+  </div>
+  <div class="msg" id="msg"></div>
+
+  <div class="kbd" id="kbd"></div>
+
+  <div class="actions">
+    <button class="btn primary" id="btn-submit">Climb ↑ Enter</button>
+    <button class="btn" id="btn-undo">Undo (free)</button>
+    <button class="btn" id="btn-hint">Hint −$3</button>
+    <button class="btn danger" id="btn-giveup">Give up</button>
+    <button class="btn" id="btn-daily">Daily ladder</button>
+    <button class="btn" id="btn-new">New run</button>
+    <button class="btn" id="btn-howto">How to play</button>
+  </div>
+
+  <div class="formula">
+    SCORE = 100 to finish + 10 × coins left + 50 clean-run bonus on par<br>
+    − 25 per step over par · lose if coins hit $0 or steps pass par + 3<br>
+    Every ladder is pre-verified winnable: cheapest route ≤ $14 of your $30 purse.
+  </div>
+</div>
+
+<div class="overlay" id="howto">
+  <div class="panel">
+    <h2>⛓ How to play CHAIN</h2>
+    <p class="big">Climb from the start word to the target word. Every step changes <b>exactly one letter</b> — and every step must be a real word.</p>
+    <h3>The twist: letters cost money</h3>
+    <ul>
+      <li>Common letters are <b>$1</b> (A E I O N R T L S U). Rare ones cost more — <b>Q and Z are $10</b>. The price is printed on every key.</li>
+      <li>Each ladder gives you <b>$30</b>. Change a letter, pay its price.</li>
+      <li>A rare letter is a shortcut you pay for; a cheap letter is a detour that costs steps. That trade-off <i>is</i> the game.</li>
+    </ul>
+    <h3>Winning, losing, scoring</h3>
+    <ul>
+      <li>Reach the target word to win the ladder. <b>Par</b> is the fewest steps possible (worked out by the game, not guessed).</li>
+      <li>You lose if your coins hit <b>$0</b> or your steps pass <b>par + 3</b>.</li>
+      <li>Score: <code>100 + 10 × coins left + 50 if you finish on par</code>, minus 25 per step over par.</li>
+      <li><b>Undo is free</b> and refunds every coin. A bad buy never has to end the run.</li>
+      <li><b>Hint (−$3)</b> shows the next word on the cheapest way home.</li>
+    </ul>
+    <h3>Controls</h3>
+    <p>Click a letter slot, then a key — or just type. <code>Enter</code> climbs, <code>Backspace</code> clears a slot, <code>←</code> <code>→</code> move between slots. Mouse works for everything.</p>
+    <h3>One run</h3>
+    <p>Three ladders in a row — 4 letters, then 5, then 6. Coins reset each ladder; the score adds up. The <b>daily ladder</b> is the same puzzle for everyone, today only.</p>
+    <p class="small">120 ladders · 3,718 words · every ladder verified winnable by the game itself. No account, no network, no timer — just you against the price of a letter.</p>
+    <div class="center mt"><button class="btn primary" id="btn-close-howto">Play →</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="end">
+  <div class="panel" id="end-panel"></div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
