@@ -53,7 +53,7 @@ only. A share grid (🟩 where the letter changed) copies to the clipboard.
 ## Run it
 
 ```sh
-node serve.ts
+python3 -m http.server 8080 --directory game
 # open http://localhost:8080 — or just double-click game/index.html, it plays offline
 ```
 
