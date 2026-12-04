@@ -42,11 +42,13 @@ only. A share grid (🟩 where the letter changed) copies to the clipboard.
 
 ## Content, verified
 
-- **120 ladders** (40 each of 4, 5, 6 letters) and a **3,718-word** dictionary.
+- **120 ladders** (40 each of 4, 5, 6 letters) and a **6,811-word** dictionary.
 - Every ladder was verified by the game itself (`build/generate.py`,
   `build/test-engine.mjs`): BFS par is real, a winning path of ≤ par+3 steps
-  costing ≤ $30 always exists (cheapest route ≤ $14), and every ladder has at
+  costing ≤ $30 always exists (cheapest route ≤ $17), and every ladder has at
   least two distinct winning first steps — no forced opening, no dead end.
+  The tiers really ascend now: 4-letter ladders run par 3–4, 5-letter par 3–5,
+  6-letter par 4–6 (v1 let half the 6-letter ladders sit at par 3).
 - A full 3-ladder run and a deliberate coin-burn loss were both played through
   in automated tests (`node build/test-engine.mjs` — all checks pass).
 
@@ -65,22 +67,25 @@ library (`vendor/makefun-game.ts`, copied unchanged from the kit).
 ## Word list — sources and licence
 
 The dictionary is the intersection of two lists, 4–6 letters, obvious proper
-names removed:
+names removed, plus a profanity stoplist (the words the 10k list's own
+no-swears variant drops, extended to the 20k list):
 
-- `first20hours/google-10000-english`, `google-10000-english-usa-no-swears.txt`
-  — the 10,000 most common English words by Google n-gram frequency (no-swears
-  variant).
+- `first20hours/google-10000-english`, `20k.txt`
+  — the 20,000 most common English words by Google n-gram frequency.
 - `jeremy-rifkin/Wordlist`, `master.txt` — MIT-licensed word list repository.
 
 A word only enters the game if it appears in both: common, real, and
-re-distributable. Full attribution is in `game/src/words.js`.
+re-distributable. Full attribution is in `game/src/words.js`. The 20k source
+carries the same licence note as the 10k list it replaces (Google Web Trillion
+Word Corpus via LDC; educational/personal/research use permitted, commercial
+use needs an LDC licence — see the repo's LICENSE.md).
 
 ## Files
 
 - `game/index.html` — page, HUD, keyboard, overlays
 - `game/src/style.css` — warm-paper look
 - `game/src/prices.js` — letter prices, budget, scoring formula
-- `game/src/words.js` — 3,718-word dictionary
+- `game/src/words.js` — 6,811-word dictionary
 - `game/src/ladders.js` — 120 verified ladders with par + cheapest cost
 - `game/src/engine.js` — pure game logic (BFS par, cheapest path, runs)
 - `game/src/ui.js` — rendering, input, end screens, share grid
@@ -88,9 +93,11 @@ re-distributable. Full attribution is in `game/src/words.js`.
 
 ## Known gaps
 
-- Dictionary is 3,718 common words, not a full lexicon: a real word outside it
+- Dictionary is 6,811 common words, not a full lexicon: a real word outside it
   is rejected with "not in the word list". The list is deliberately common-word
   only so every accepted word is one a player recognises.
+- First ladder shows a 3-step quick-start strip until the first move (plus the
+  full How to play overlay on load).
 - No sound, no animation beyond the step feedback — the budget went into the
   puzzle, the economy and the loss report.
 - The daily ladder is local-date based; two players in different time zones

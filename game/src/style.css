@@ -149,9 +149,24 @@ h1 .link { color: var(--accent); }
 .center { text-align: center; }
 .mt { margin-top: 16px; }
 .small { font-size: 13px; color: var(--muted); }
+/* First-ladder coach: a 3-step quick start, shown only until the first step. */
+.coach {
+  display: none; gap: 10px; align-items: stretch;
+  background: var(--accent-soft); border: 1px solid #bcd8d2; border-radius: 12px;
+  padding: 10px 12px; margin: 0 0 12px; position: relative;
+}
+.coach.show { display: flex; }
+.coach-step { flex: 1; font-size: 13.5px; line-height: 1.45; }
+.coach-step b { color: var(--accent); }
+.coach-x {
+  flex: 0 0 auto; align-self: flex-start; border: 0; background: transparent;
+  color: var(--muted); font-size: 15px; line-height: 1; padding: 2px 4px;
+}
+.coach-x:hover { color: var(--ink); }
 @media (max-width: 560px) {
   h1 { font-size: 34px; }
   .hud { grid-template-columns: repeat(3, 1fr); }
   .slot { width: 44px; }
   .chain .word { font-size: 22px; }
+  .coach { flex-direction: column; gap: 6px; }
 }

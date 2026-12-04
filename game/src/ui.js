@@ -13,6 +13,7 @@ let ladder = null;
 let draft = []; // per-position draft letters (null = keep current word's letter)
 let sel = 0; // selected slot
 let lastHint = null;
+let coachDismissed = false; // first-ladder quick-start strip, dismissed for the session
 
 export function boot(opts = {}) {
   const params = new URLSearchParams(location.search);
@@ -28,6 +29,8 @@ export function boot(opts = {}) {
   render();
   if (shot === 'start') {
     showHowTo();
+  } else if (shot === 'coach') {
+    hideHowTo(); // first ladder, no auto-play: the coach strip is visible
   } else if (shot === 'play') {
     hideHowTo();
     playShortest(2);
@@ -75,6 +78,7 @@ function render() {
   renderHud();
   renderChain();
   renderDraft();
+  renderCoach();
   renderMessage(window.__chainMsg || '', window.__chainMsgKind || '');
   renderButtons();
   const warn = $('#warn');
@@ -155,6 +159,14 @@ function renderDraft() {
   if (lastHint) {
     hint.textContent = `Hint: try ${lastHint.word} next (cheapest way home).`;
   }
+}
+
+// First-ladder coach strip: visible only on ladder 1 before the first step.
+function renderCoach() {
+  const el = $('#coach');
+  const show = !coachDismissed && run && run.index === 0 && ladder
+    && ladder.status === 'playing' && ladder.steps === 0 && ladder.path.length === 1;
+  el.classList.toggle('show', show);
 }
 
 function renderMessage(msg, kind = '') {
@@ -297,6 +309,7 @@ function bindButtons() {
   });
   $('#btn-howto').addEventListener('click', showHowTo);
   $('#btn-close-howto').addEventListener('click', hideHowTo);
+  $('#btn-coach-x').addEventListener('click', () => { coachDismissed = true; renderCoach(); });
   const nb = $('#btn-next');
   if (nb) nb.addEventListener('click', () => {
     hideEnd();
@@ -365,7 +378,7 @@ function shareText() {
   const lines = [
     `CHAIN — ${lad.start} → ${lad.target} in ${lad.steps} steps (par ${lad.par}), $${lad.coins} left, ${lad.score()} pts`,
     shareGrid(lad),
-    'Play CHAIN: 120 ladders · 3,718 words · one letter at a time',
+    'Play CHAIN: 120 ladders · 6,811 words · one letter at a time',
   ];
   return lines.join('\n');
 }
@@ -440,7 +453,7 @@ function showRunEnd() {
   panel.innerHTML = `
     <h2>Run complete</h2>
     <p class="big">3 ladders · total <b>${run.total} pts</b></p>
-    <p>Every ladder was winnable — the cheapest route through each one costs $14 at most, against a $30 purse.
+    <p>Every ladder was winnable — the cheapest route through each one costs $17 at most, against a $30 purse.
     Play again for a new set, or take the daily ladder: the same puzzle for everyone, today only.</p>
     <div class="center mt">
       <button class="btn primary" id="btn-again">Play again</button>

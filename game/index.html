@@ -11,7 +11,7 @@
   <header>
     <h1>⛓ CHAIN</h1>
     <div class="tagline">A word ladder you buy, one letter at a time.</div>
-    <div class="counts"><b>120</b> ladders · <b>3,718</b> words · <b>3</b> ladders a run · one letter at a time</div>
+    <div class="counts"><b>120</b> ladders · <b>6,811</b> words · <b>3</b> ladders a run · one letter at a time</div>
   </header>
 
   <div class="hud">
@@ -20,6 +20,13 @@
     <div class="cell"><div class="label">Steps</div><div class="value" id="hud-steps">0 / 4</div><div class="sub" id="hud-steps-sub">par</div></div>
     <div class="cell"><div class="label">Score</div><div class="value" id="hud-score">0</div><div class="sub" id="hud-score-sub">total so far</div></div>
     <div class="cell"><div class="label">Finish now</div><div class="value" id="hud-proj">—</div><div class="sub" id="hud-proj-sub">if you finish cheapest</div></div>
+  </div>
+
+  <div class="coach" id="coach">
+    <div class="coach-step"><b>1</b> Tap a letter slot, pick a key — change exactly <b>one</b> letter.</div>
+    <div class="coach-step"><b>2</b> New letters cost money: <b>$1</b> common, <b>$10</b> for Q / Z.</div>
+    <div class="coach-step"><b>3</b> Reach the target in par steps. Undo is free.</div>
+    <button class="coach-x" id="btn-coach-x" title="Got it">✕</button>
   </div>
 
   <div class="banner warn" id="warn"></div>
@@ -47,7 +54,7 @@
   <div class="formula">
     SCORE = 100 to finish + 10 × coins left + 50 clean-run bonus on par<br>
     − 25 per step over par · lose if coins hit $0 or steps pass par + 3<br>
-    Every ladder is pre-verified winnable: cheapest route ≤ $14 of your $30 purse.
+    Every ladder is pre-verified winnable: cheapest route ≤ $17 of your $30 purse.
   </div>
 </div>
 
@@ -73,7 +80,7 @@
     <p>Click a letter slot, then a key — or just type. <code>Enter</code> climbs, <code>Backspace</code> clears a slot, <code>←</code> <code>→</code> move between slots. Mouse works for everything.</p>
     <h3>One run</h3>
     <p>Three ladders in a row — 4 letters, then 5, then 6. Coins reset each ladder; the score adds up. The <b>daily ladder</b> is the same puzzle for everyone, today only.</p>
-    <p class="small">120 ladders · 3,718 words · every ladder verified winnable by the game itself. No account, no network, no timer — just you against the price of a letter.</p>
+    <p class="small">120 ladders · 6,811 words · every ladder verified winnable by the game itself. No account, no network, no timer — just you against the price of a letter.</p>
     <div class="center mt"><button class="btn primary" id="btn-close-howto">Play →</button></div>
   </div>
 </div>
